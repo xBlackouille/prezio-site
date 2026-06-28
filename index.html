@@ -1,0 +1,2551 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prezio — Agence Web Premium</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Onest:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --gold:        #C9A84C;
+      --gold-bright: #F0C060;
+      --gold-pale:   #E8D49A;
+      --black:       #0B0B0B;
+      --surface:     #111111;
+      --surface-2:   #1A1A1A;
+      --surface-3:   #222222;
+      --border:      rgba(255,255,255,.07);
+      --text:        #F2EFE9;
+      --text-muted:  rgba(242,239,233,.5);
+      --text-dim:    rgba(242,239,233,.25);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--black);
+      color: var(--text);
+      font-family: 'Onest', sans-serif;
+      font-weight: 300;
+      overflow-x: hidden;
+    }
+
+    /* ── NOISE OVERLAY ─── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      opacity: .025;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+      background-size: 200px;
+    }
+
+
+    /* ── NAV ─── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 24px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: padding .35s, background .35s, border-color .35s;
+      border-bottom: 1px solid transparent;
+    }
+
+    nav.stuck {
+      padding: 16px 48px;
+      background: rgba(11,11,11,.85);
+      backdrop-filter: blur(16px);
+      border-color: var(--border);
+    }
+
+    .logo {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-weight: 800;
+      font-size: 1.35rem;
+      letter-spacing: -.01em;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .logo span { color: var(--gold); }
+
+    .nav-center {
+      display: flex;
+      gap: 36px;
+      list-style: none;
+    }
+
+    .nav-center a {
+      font-size: .82rem;
+      color: var(--text-muted);
+      text-decoration: none;
+      letter-spacing: .01em;
+      transition: color .2s;
+      position: relative;
+    }
+
+    .nav-center a::after {
+      content: '';
+      position: absolute;
+      bottom: -3px; left: 0;
+      height: 1px;
+      width: 0;
+      background: var(--gold);
+      transition: width .25s ease-out;
+    }
+
+    .nav-center a:hover { color: var(--text); }
+    .nav-center a:hover::after { width: 100%; }
+
+    .nav-cta {
+      background: var(--gold);
+      color: var(--black);
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-weight: 700;
+      font-size: .82rem;
+      padding: 10px 22px;
+      border-radius: 100px;
+      text-decoration: none;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: background .25s, box-shadow .25s, transform .2s;
+    }
+
+    .nav-cta:hover {
+      background: var(--gold-bright);
+      box-shadow: 0 0 28px rgba(201,168,76,.35);
+      transform: translateY(-1px);
+    }
+
+    /* ── HERO ─── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 120px 24px 80px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* glow behind headline */
+    .hero-glow {
+      position: absolute;
+      width: 700px;
+      height: 700px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(201,168,76,.08) 0%, transparent 70%);
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      padding: 6px 14px;
+      font-size: .72rem;
+      letter-spacing: .06em;
+      color: var(--text-muted);
+      margin-bottom: 36px;
+      position: relative;
+      z-index: 1;
+      opacity: 0;
+      animation: rise .6s .1s ease-out forwards;
+    }
+
+    .kicker-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--gold);
+      animation: pulse 2s 1s ease-in-out infinite;
+    }
+
+    .hero-title {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-weight: 800;
+      font-size: clamp(2.8rem, 6.5vw, 6rem);
+      line-height: 1.08;
+      letter-spacing: -.03em;
+      max-width: 880px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-title .line { display: block; overflow: hidden; }
+    .hero-title .line:last-child { overflow: visible; padding-bottom: 20px; }
+
+    .hero-title .line-inner {
+      display: block;
+      opacity: 0;
+      transform: translateY(100%);
+    }
+
+    .hero-title .line:nth-child(1) .line-inner { animation: slideUp .7s .25s cubic-bezier(.16,1,.3,1) forwards; }
+    .hero-title .line:nth-child(2) .line-inner { animation: slideUp .7s .4s  cubic-bezier(.16,1,.3,1) forwards; }
+    .hero-title .line:nth-child(3) .line-inner { animation: slideUp .7s .55s cubic-bezier(.16,1,.3,1) forwards; }
+
+    .hero-italic {
+      font-style: italic;
+      font-weight: 600;
+      font-size: .78em;
+      letter-spacing: -.01em;
+    }
+
+    .italic-accent {
+      font-size: 1.18em;
+      font-weight: 800;
+    }
+
+    .hero-title .g { color: var(--gold); }
+
+    .hero-sub {
+      font-size: clamp(.95rem, 1.8vw, 1.15rem);
+      color: var(--text-muted);
+      line-height: 1.7;
+      max-width: 540px;
+      margin-top: 28px;
+      position: relative;
+      z-index: 1;
+      opacity: 0;
+      animation: rise .7s .75s ease-out forwards;
+    }
+
+    .hero-sub strong {
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    /* social proof */
+    .hero-proof {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 32px;
+      position: relative;
+      z-index: 1;
+      opacity: 0;
+      animation: rise .6s .9s ease-out forwards;
+    }
+
+    .avatars {
+      display: flex;
+      align-items: center;
+    }
+
+    .avatar {
+      width: 34px; height: 34px;
+      border-radius: 50%;
+      border: 2px solid var(--black);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-weight: 700;
+      font-size: .62rem;
+      background: var(--surface-3);
+      color: var(--gold);
+      margin-left: -8px;
+    }
+
+    .avatars .avatar:first-child { margin-left: 0; }
+
+    .proof-text {
+      font-size: .82rem;
+      color: var(--text-muted);
+    }
+
+    .proof-text strong {
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    /* buttons */
+    .hero-btns {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-top: 36px;
+      position: relative;
+      z-index: 1;
+      opacity: 0;
+      animation: rise .6s 1s ease-out forwards;
+    }
+
+    .btn-pill {
+      background: var(--gold);
+      color: var(--black);
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-weight: 700;
+      font-size: .9rem;
+      padding: 16px 32px;
+      border-radius: 100px;
+      text-decoration: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: background .25s, box-shadow .3s, transform .2s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-pill::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 100px;
+      background: rgba(255,255,255,.15);
+      opacity: 0;
+      transition: opacity .2s;
+    }
+
+    .btn-pill:hover {
+      background: var(--gold-bright);
+      box-shadow: 0 8px 40px rgba(201,168,76,.4);
+      transform: translateY(-2px);
+    }
+
+    .btn-pill:hover::after { opacity: 1; }
+
+    .btn-ghost {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: .88rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: color .2s;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 2px;
+    }
+
+    .btn-ghost:hover { color: var(--text); border-color: rgba(201,168,76,.4); }
+
+
+    /* ── LOGOS STRIP ─── */
+    .logos-strip {
+      padding: 32px 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .logos-track {
+      display: flex;
+      animation: marquee 24s linear infinite;
+    }
+
+    .logos-item {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      gap: 56px;
+      padding: 0 56px;
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-weight: 700;
+      font-size: .78rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+    }
+
+    .logos-item::after {
+      content: '◆';
+      font-size: .3rem;
+      color: var(--gold);
+      opacity: .4;
+    }
+
+    /* ── HOW IT WORKS (like Leadrum) ─── */
+    .how {
+      padding: 100px 24px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-eyebrow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .eyebrow-rule {
+      width: 24px; height: 1px;
+      background: var(--gold);
+    }
+
+    .eyebrow-txt {
+      font-size: .7rem;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 500;
+    }
+
+    .section-title {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-weight: 800;
+      font-size: clamp(2rem, 4.5vw, 3.8rem);
+      letter-spacing: -.03em;
+      line-height: 1.08;
+      text-align: center;
+      margin-bottom: 64px;
+    }
+
+    .section-title .g { color: var(--gold); }
+
+    .how-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+      background: var(--border);
+    }
+
+    .how-card {
+      background: var(--black);
+      padding: 48px 36px;
+      position: relative;
+      cursor: pointer;
+      transition: background .3s;
+    }
+
+    .how-card:hover { background: var(--surface); }
+
+    .how-num {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-weight: 800;
+      font-size: 3.5rem;
+      color: var(--surface-3);
+      line-height: 1;
+      margin-bottom: 20px;
+      transition: color .3s;
+    }
+
+    .how-card:hover .how-num { color: rgba(201,168,76,.15); }
+
+    .how-card-title {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-weight: 700;
+      font-size: 1.1rem;
+      margin-bottom: 12px;
+      letter-spacing: -.01em;
+    }
+
+    .how-card-desc {
+      font-size: .875rem;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+
+    .how-bar {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 2px;
+      background: var(--gold);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform .4s cubic-bezier(.16,1,.3,1);
+    }
+
+    .how-card:hover .how-bar { transform: scaleX(1); }
+
+    /* ── SERVICES ─── */
+    .services {
+      padding: 100px 24px;
+      background: var(--surface);
+    }
+
+    .services-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .services-layout {
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 80px;
+      align-items: start;
+      margin-top: 64px;
+    }
+
+    .services-sticky {
+      position: sticky;
+      top: 100px;
+    }
+
+    .services-tagline {
+      font-size: .9rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+      margin-top: 16px;
+    }
+
+    .services-cta {
+      margin-top: 32px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--gold);
+      font-size: .85rem;
+      text-decoration: none;
+      cursor: pointer;
+      font-weight: 500;
+      border-bottom: 1px solid rgba(201,168,76,.3);
+      padding-bottom: 2px;
+      transition: border-color .2s, gap .25s;
+    }
+
+    .services-cta:hover { border-color: var(--gold); gap: 12px; }
+
+    .svc-list { display: flex; flex-direction: column; gap: 2px; }
+
+    .svc-item {
+      background: var(--surface-2);
+      padding: 28px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: background .3s;
+    }
+
+    .svc-item:hover { background: var(--surface-3); }
+
+    .svc-item-left { display: flex; align-items: center; gap: 20px; }
+
+    .svc-n {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-weight: 700;
+      font-size: .72rem;
+      color: var(--gold);
+      opacity: .7;
+      min-width: 20px;
+    }
+
+    .svc-item-name {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: -.01em;
+      transition: color .2s;
+    }
+
+    .svc-item:hover .svc-item-name { color: var(--gold-bright); }
+
+    .svc-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+
+    .svc-tag {
+      font-size: .65rem;
+      letter-spacing: .06em;
+      color: var(--text-dim);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 3px 8px;
+      transition: color .2s, border-color .2s;
+    }
+
+    .svc-item:hover .svc-tag { color: var(--gold); border-color: rgba(201,168,76,.3); }
+
+    /* ── PROOF / SOCIAL ─── */
+    .proof-section {
+      padding: 100px 24px;
+      background: var(--black);
+    }
+
+    .proof-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .proof-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+      margin-top: 64px;
+      background: var(--border);
+    }
+
+    .proof-card {
+      background: var(--black);
+      padding: 40px 32px;
+      transition: background .3s;
+      cursor: pointer;
+    }
+
+    .proof-card:hover { background: var(--surface); }
+
+    .proof-stars {
+      color: var(--gold);
+      font-size: .85rem;
+      letter-spacing: 2px;
+      margin-bottom: 16px;
+    }
+
+    .proof-quote {
+      font-size: .95rem;
+      color: var(--text);
+      line-height: 1.65;
+      margin-bottom: 24px;
+      font-style: italic;
+    }
+
+    .proof-author {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .proof-av {
+      width: 38px; height: 38px;
+      border-radius: 50%;
+      background: var(--surface-3);
+      border: 1px solid rgba(201,168,76,.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-weight: 700;
+      font-size: .7rem;
+      color: var(--gold);
+      flex-shrink: 0;
+    }
+
+    .proof-name { font-size: .85rem; font-weight: 500; }
+    .proof-role { font-size: .75rem; color: var(--text-muted); margin-top: 2px; }
+
+    /* ── STATS ─── */
+    .stats-band {
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .stat {
+      padding: 56px 24px;
+      text-align: center;
+      border-right: 1px solid var(--border);
+    }
+
+    .stat:last-child { border-right: none; }
+
+    .stat-n {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-weight: 800;
+      font-size: clamp(2.5rem, 5vw, 4.5rem);
+      color: var(--gold);
+      line-height: 1;
+      letter-spacing: -.03em;
+      display: block;
+    }
+
+    .stat-l {
+      font-size: .72rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-top: 8px;
+    }
+
+    /* ── FAQ ─── */
+    .faq {
+      padding: 100px 24px;
+      background: var(--surface);
+    }
+
+    .faq-inner {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .faq-list {
+      margin-top: 56px;
+      border-top: 1px solid var(--border);
+    }
+
+    .faq-item {
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .faq-q {
+      width: 100%;
+      background: none;
+      border: none;
+      padding: 24px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .faq-q-text {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-weight: 600;
+      font-size: 1rem;
+      color: var(--text);
+      letter-spacing: -.01em;
+      transition: color .2s;
+    }
+
+    .faq-item.open .faq-q-text { color: var(--gold); }
+
+    .faq-icon {
+      width: 22px; height: 22px;
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background .25s, border-color .25s, transform .3s;
+    }
+
+    .faq-icon svg { width: 10px; height: 10px; fill: none; stroke: var(--text-muted); stroke-width: 2; transition: stroke .2s; }
+
+    .faq-item.open .faq-icon {
+      background: var(--gold);
+      border-color: var(--gold);
+      transform: rotate(45deg);
+    }
+
+    .faq-item.open .faq-icon svg { stroke: var(--black); }
+
+    .faq-a {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height .4s cubic-bezier(.16,1,.3,1);
+    }
+
+    .faq-a-inner {
+      padding: 0 0 24px;
+      font-size: .9rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+
+    /* ── CTA BOTTOM ─── */
+    .cta-bottom {
+      padding: 120px 24px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-bottom::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 50% 100%, rgba(201,168,76,.1) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .cta-bottom-title {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-weight: 800;
+      font-size: clamp(2.5rem, 5.5vw, 5rem);
+      letter-spacing: -.04em;
+      line-height: 1.05;
+      max-width: 720px;
+      margin: 0 auto 24px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .cta-bottom-title .g { color: var(--gold); }
+
+    .cta-bottom-sub {
+      font-size: 1rem;
+      color: var(--text-muted);
+      max-width: 480px;
+      margin: 0 auto 40px;
+      line-height: 1.65;
+      position: relative;
+      z-index: 1;
+    }
+
+    .cta-bottom-btns {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ── FOOTER ─── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 64px 48px 36px;
+      background: var(--black);
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: 64px;
+      padding-bottom: 56px;
+    }
+
+    .footer-logo {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-weight: 800;
+      font-size: 1.5rem;
+      letter-spacing: -.01em;
+      margin-bottom: 12px;
+    }
+
+    .footer-logo span { color: var(--gold); }
+
+    .footer-desc {
+      font-size: .85rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    .footer-col-title {
+      font-size: .65rem;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 20px;
+      font-weight: 500;
+    }
+
+    .footer-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+
+    .footer-links a {
+      font-size: .85rem;
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color .2s, padding-left .2s;
+    }
+
+    .footer-links a:hover { color: var(--text); padding-left: 6px; }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 32px;
+      border-top: 1px solid var(--border);
+    }
+
+    .footer-copy { font-size: .75rem; color: var(--text-dim); }
+    .footer-copy em { color: var(--gold); font-style: normal; }
+
+    /* ── HERO TRUST (devis gratuit) ─── */
+    .hero-trust {
+      margin-top: 16px;
+      font-size: .82rem;
+      color: var(--text-muted);
+      letter-spacing: .02em;
+      position: relative;
+      z-index: 1;
+      opacity: 0;
+      animation: rise .6s 1.1s ease-out forwards;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .hero-trust .trust-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 100px;
+      border: 1px solid var(--border);
+      font-size: .76rem;
+      color: var(--text-muted);
+      transition: border-color .2s, color .2s;
+    }
+    .hero-trust .trust-pill.highlight {
+      border-color: rgba(201,168,76,.4);
+      color: var(--gold);
+      background: rgba(201,168,76,.06);
+      font-weight: 500;
+      position: relative;
+    }
+    .hero-trust .trust-pill.highlight::after {
+      content: '';
+      position: absolute;
+      bottom: -3px; left: 8px; right: 8px;
+      height: 1.5px;
+      background: var(--gold);
+      border-radius: 2px;
+    }
+
+    /* ── ABOUT ─── */
+    .about {
+      padding: 100px 24px;
+      background: var(--surface);
+    }
+    .about-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .about-layout {
+      display: grid;
+      grid-template-columns: 1fr 1.6fr;
+      gap: 80px;
+      align-items: start;
+      margin-top: 56px;
+    }
+    .about-text p {
+      font-size: .95rem;
+      color: var(--text-muted);
+      line-height: 1.75;
+      margin-bottom: 16px;
+    }
+    .about-text p strong { color: var(--text); font-weight: 500; }
+    .about-values {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 24px;
+    }
+    .about-value {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: .85rem;
+      color: var(--text-muted);
+    }
+    .about-value::before {
+      content: '';
+      width: 16px; height: 1px;
+      background: var(--gold);
+      flex-shrink: 0;
+    }
+    .team-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .team-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px 24px;
+      transition: border-color .25s, background .25s;
+    }
+    .team-card:hover {
+      border-color: rgba(201,168,76,.25);
+      background: var(--surface-3);
+    }
+    .team-avatar {
+      width: 64px; height: 64px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--surface-3), #2a2a2a);
+      border: 1.5px solid rgba(201,168,76,.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-weight: 800;
+      font-size: 1.3rem;
+      color: var(--gold);
+      margin-bottom: 16px;
+      position: relative;
+    }
+    .team-avatar::after {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      border: 1px solid rgba(201,168,76,.12);
+    }
+    .team-name {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-weight: 700;
+      font-size: .95rem;
+      letter-spacing: -.01em;
+      margin-bottom: 4px;
+    }
+    .team-role {
+      font-size: .75rem;
+      color: var(--gold);
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+      font-weight: 500;
+    }
+    .team-bio {
+      font-size: .82rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* ── PROBLEMS ─── */
+    .problems {
+      padding: 100px 24px;
+      background: var(--black);
+    }
+    .problems-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .problems-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+      margin-top: 56px;
+      background: var(--border);
+    }
+    .problem-card {
+      background: var(--black);
+      padding: 44px 36px;
+      transition: background .3s;
+      position: relative;
+      overflow: hidden;
+    }
+    .problem-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, rgba(201,168,76,0), rgba(201,168,76,.4), rgba(201,168,76,0));
+      opacity: 0;
+      transition: opacity .3s;
+    }
+    .problem-card:hover { background: var(--surface); }
+    .problem-card:hover::before { opacity: 1; }
+    .problem-icon {
+      width: 52px;
+      height: 52px;
+      margin-bottom: 24px;
+      display: block;
+    }
+    .problem-title {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-weight: 700;
+      font-size: 1.1rem;
+      letter-spacing: -.01em;
+      margin-bottom: 12px;
+      color: var(--text);
+    }
+    .problem-desc {
+      font-size: .875rem;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+    .problem-tag {
+      display: inline-block;
+      margin-top: 16px;
+      font-size: .65rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: rgba(201,168,76,.6);
+      border: 1px solid rgba(201,168,76,.2);
+      border-radius: 4px;
+      padding: 3px 8px;
+    }
+
+    /* ── BENEFITS ─── */
+    .benefits {
+      padding: 100px 24px;
+      background: var(--surface);
+    }
+    .benefits-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .benefits-intro {
+      max-width: 640px;
+      margin: 0 auto;
+      text-align: center;
+      margin-bottom: 64px;
+    }
+    .benefits-intro p {
+      font-size: 1rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+      margin-top: 16px;
+    }
+    .benefits-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2px;
+      background: var(--border);
+    }
+    .benefit-card {
+      background: var(--surface);
+      padding: 48px 44px;
+      display: flex;
+      gap: 32px;
+      align-items: flex-start;
+      transition: background .3s;
+    }
+    .benefit-card:hover { background: var(--surface-2); }
+    .benefit-stat {
+      flex-shrink: 0;
+    }
+    .benefit-num {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-weight: 800;
+      font-size: clamp(2.5rem, 4vw, 3.5rem);
+      color: var(--gold);
+      letter-spacing: -.04em;
+      line-height: 1;
+    }
+    .benefit-body {}
+    .benefit-title {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: -.01em;
+      margin-bottom: 8px;
+    }
+    .benefit-desc {
+      font-size: .875rem;
+      color: var(--text-muted);
+      line-height: 1.65;
+      margin-bottom: 10px;
+    }
+    .benefit-source {
+      font-size: .68rem;
+      color: var(--text-dim);
+      letter-spacing: .04em;
+    }
+    .benefit-source a {
+      color: rgba(201,168,76,.5);
+      text-decoration: none;
+    }
+
+    /* ── MOCKUPS GRID ─── */
+    .mockups-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 56px;
+    }
+    .mockup-slot {
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      aspect-ratio: 16/10;
+      transition: border-color .25s;
+    }
+    .mockup-slot:hover { border-color: rgba(201,168,76,.25); }
+    .mockup-slot img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      object-position: top;
+      display: block;
+    }
+    .mockup-placeholder {
+      width: 100%; height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    .mockup-placeholder-icon { font-size: 1.8rem; opacity: .3; }
+    .mockup-placeholder-label {
+      font-size: .7rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+    }
+
+    /* ── REASSURANCE BAND ─── */
+    .reassurance {
+      padding: 72px 24px;
+      background: var(--black);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .reassurance-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2px;
+      background: var(--border);
+    }
+    .reassurance-item {
+      background: var(--black);
+      padding: 36px 28px;
+      text-align: center;
+    }
+    .reassurance-icon {
+      width: 36px;
+      height: 36px;
+      margin-bottom: 14px;
+    }
+    .reassurance-title {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-weight: 700;
+      font-size: .95rem;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+    .reassurance-desc {
+      font-size: .8rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    /* ── SCROLL REVEAL ─── */
+    .rv {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity .65s cubic-bezier(.16,1,.3,1),
+                  transform .65s cubic-bezier(.16,1,.3,1);
+    }
+
+    .rv.in { opacity: 1; transform: none; }
+    .rv-d1 { transition-delay: .07s; }
+    .rv-d2 { transition-delay: .14s; }
+    .rv-d3 { transition-delay: .21s; }
+    .rv-d4 { transition-delay: .28s; }
+
+    /* ── KEYFRAMES ─── */
+    @keyframes rise {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes slideUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50%       { opacity: .4; }
+    }
+
+    /* ── TRACED UNDERLINE ─── */
+    .underline-word {
+      position: relative;
+      display: inline-block;
+    }
+
+    .underline-svg {
+      position: absolute;
+      left: 0; bottom: -10px;
+      width: 100%; height: 12px;
+      overflow: visible;
+      pointer-events: none;
+    }
+
+    .underline-path {
+      stroke: var(--gold-bright);
+      stroke-width: 3.5;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-dasharray: 700;
+      stroke-dashoffset: 700;
+      animation: drawUnderline 1.6s 1.0s cubic-bezier(.4,0,.2,1) forwards;
+    }
+
+    @keyframes drawUnderline {
+      to { stroke-dashoffset: 0; }
+    }
+
+    /* ── MODAL ─── */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,.75);
+      backdrop-filter: blur(10px);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .3s ease;
+    }
+
+    .modal-overlay.open {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .modal {
+      background: var(--surface);
+      border: 1px solid rgba(201,168,76,.15);
+      border-radius: 16px;
+      width: 100%;
+      max-width: 480px;
+      padding: 40px;
+      position: relative;
+      transform: translateY(20px) scale(.97);
+      transition: transform .35s cubic-bezier(.16,1,.3,1);
+      box-shadow: 0 32px 80px rgba(0,0,0,.6);
+    }
+
+    .modal-overlay.open .modal {
+      transform: translateY(0) scale(1);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 16px; right: 16px;
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 1.1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      transition: background .2s, color .2s;
+    }
+
+    .modal-close:hover { background: var(--surface-3); color: var(--text); }
+
+    /* progress bar */
+    .modal-progress {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 32px;
+    }
+
+    .modal-progress-dot {
+      height: 3px;
+      flex: 1;
+      border-radius: 3px;
+      background: var(--surface-3);
+      transition: background .35s;
+    }
+
+    .modal-progress-dot.active { background: var(--gold); }
+
+    .modal-step { display: none; }
+    .modal-step.visible { display: block; }
+
+    .modal-eyebrow {
+      font-size: .68rem;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 500;
+      margin-bottom: 8px;
+    }
+
+    .modal-title {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-weight: 800;
+      font-size: 1.55rem;
+      letter-spacing: -.02em;
+      line-height: 1.15;
+      margin-bottom: 6px;
+    }
+
+    .modal-sub {
+      font-size: .85rem;
+      color: var(--text-muted);
+      margin-bottom: 28px;
+      line-height: 1.5;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: .75rem;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 7px;
+      font-weight: 500;
+    }
+
+    .form-input, .form-select {
+      width: 100%;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 13px 16px;
+      font-family: 'Onest', sans-serif;
+      font-size: .9rem;
+      color: var(--text);
+      outline: none;
+      transition: border-color .2s, box-shadow .2s;
+      appearance: none;
+      -webkit-appearance: none;
+    }
+
+    .form-input::placeholder { color: var(--text-dim); }
+
+    .form-input:focus, .form-select:focus {
+      border-color: rgba(201,168,76,.5);
+      box-shadow: 0 0 0 3px rgba(201,168,76,.08);
+    }
+
+    .form-select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23666' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+      padding-right: 36px;
+      cursor: pointer;
+    }
+
+    .form-select option { background: #1a1a1a; color: var(--text); }
+
+    /* project type cards */
+    .project-types {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .project-type-label {
+      cursor: pointer;
+      position: relative;
+    }
+
+    .project-type-label input { position: absolute; opacity: 0; }
+
+    .project-type-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: .82rem;
+      color: var(--text-muted);
+      transition: border-color .2s, background .2s, color .2s;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .project-type-card-icon {
+      font-size: 1rem;
+      line-height: 1;
+    }
+
+    .project-type-label input:checked + .project-type-card {
+      border-color: var(--gold);
+      background: rgba(201,168,76,.06);
+      color: var(--text);
+    }
+
+    .modal-btn {
+      width: 100%;
+      background: var(--gold);
+      color: var(--black);
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-weight: 700;
+      font-size: .9rem;
+      padding: 15px 24px;
+      border-radius: 100px;
+      border: none;
+      cursor: pointer;
+      margin-top: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background .25s, box-shadow .25s, transform .2s;
+    }
+
+    .modal-btn:hover {
+      background: var(--gold-bright);
+      box-shadow: 0 6px 30px rgba(201,168,76,.35);
+      transform: translateY(-1px);
+    }
+
+    /* step 3 — confirmation */
+    .modal-confirm {
+      text-align: center;
+      padding: 16px 0 8px;
+    }
+
+    .modal-confirm-icon {
+      width: 64px; height: 64px;
+      border-radius: 50%;
+      background: rgba(201,168,76,.1);
+      border: 1px solid rgba(201,168,76,.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      margin: 0 auto 20px;
+      animation: popIn .4s cubic-bezier(.16,1,.3,1) forwards;
+    }
+
+    @keyframes popIn {
+      from { transform: scale(.5); opacity: 0; }
+      to   { transform: scale(1);  opacity: 1; }
+    }
+
+    .modal-confirm-title {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-weight: 800;
+      font-size: 1.4rem;
+      letter-spacing: -.02em;
+      margin-bottom: 10px;
+    }
+
+    .modal-confirm-sub {
+      font-size: .9rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    /* fix button-as-link styles */
+    button.services-cta {
+      background: none;
+      border: none;
+      padding: 0;
+      padding-bottom: 2px;
+      font-family: 'Onest', sans-serif;
+      font-size: .85rem;
+    }
+
+    /* ── HAMBURGER ─── */
+    .nav-burger {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      gap: 5px;
+      width: 36px; height: 36px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px;
+      z-index: 110;
+    }
+
+    .nav-burger span {
+      display: block;
+      height: 1.5px;
+      background: var(--text);
+      border-radius: 2px;
+      transition: transform .3s cubic-bezier(.16,1,.3,1), opacity .2s, width .3s;
+    }
+
+    .nav-burger span:nth-child(3) { width: 60%; margin-left: auto; }
+
+    .nav-burger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+    .nav-burger.open span:nth-child(2) { opacity: 0; }
+    .nav-burger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); width: 100%; }
+
+    /* mobile nav drawer */
+    .nav-drawer {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: var(--black);
+      z-index: 105;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 40px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .3s;
+    }
+
+    .nav-drawer.open { opacity: 1; pointer-events: all; }
+
+    .nav-drawer a, .nav-drawer button {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-weight: 700;
+      font-size: 2rem;
+      letter-spacing: -.02em;
+      color: var(--text);
+      text-decoration: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      transition: color .2s;
+    }
+
+    .nav-drawer a:hover, .nav-drawer button:hover { color: var(--gold); }
+
+    .nav-drawer .drawer-cta {
+      background: var(--gold);
+      color: var(--black);
+      font-size: 1rem;
+      padding: 14px 36px;
+      border-radius: 100px;
+      margin-top: 8px;
+    }
+
+    .nav-drawer .drawer-cta:hover { background: var(--gold-bright); color: var(--black); }
+
+    /* ── TABLET (≤ 1024px) ─── */
+    @media (max-width: 1024px) {
+      nav { padding: 20px 32px; }
+      nav.stuck { padding: 14px 32px; }
+
+      .nav-center { gap: 24px; }
+      .nav-center a { font-size: .78rem; }
+
+      .hero { padding: 110px 32px 72px; }
+
+      .about { padding: 80px 32px; }
+      .about-layout { grid-template-columns: 1fr; gap: 48px; }
+
+      .problems { padding: 80px 32px; }
+      .problems-grid { grid-template-columns: 1fr 1fr; }
+
+      .benefits { padding: 80px 32px; }
+      .benefits-grid { grid-template-columns: 1fr; }
+
+      .reassurance-inner { grid-template-columns: 1fr 1fr; }
+
+      .how { padding: 80px 32px; }
+      .how-grid { grid-template-columns: 1fr 1fr; }
+
+      .services { padding: 80px 32px; }
+      .services-layout { gap: 48px; }
+
+      .proof-section { padding: 80px 32px; }
+      .proof-grid { grid-template-columns: 1fr; gap: 2px; }
+
+      .faq { padding: 80px 32px; }
+      .cta-bottom { padding: 80px 32px; }
+
+      footer { padding: 56px 32px 32px; }
+      .footer-top { grid-template-columns: 1fr 1fr; gap: 40px; }
+      .footer-bottom { flex-direction: column; gap: 12px; align-items: flex-start; }
+    }
+
+    /* ── MOBILE (≤ 768px) ─── */
+    @media (max-width: 768px) {
+
+      /* Nav */
+      nav { padding: 18px 20px; }
+      nav.stuck { padding: 14px 20px; }
+      .nav-center, .nav-cta { display: none; }
+      .nav-burger { display: flex; }
+      .nav-drawer { display: flex; }
+
+      /* Hero */
+      .hero { padding: 96px 20px 64px; min-height: 100svh; }
+      .hero-glow { width: 340px; height: 340px; }
+
+      .hero-title { font-size: clamp(2.6rem, 10vw, 4rem); }
+      .hero-title .line:last-child { padding-bottom: 24px; }
+
+      .hero-sub { font-size: .95rem; margin-top: 20px; margin-bottom: 32px; }
+
+      .hero-btns { flex-direction: column; gap: 12px; align-items: center; }
+      .btn-pill { width: 100%; max-width: 320px; justify-content: center; font-size: .85rem; }
+      .btn-ghost { font-size: .8rem; }
+
+      /* About */
+      .about { padding: 64px 20px; }
+      .about-layout { grid-template-columns: 1fr; gap: 36px; }
+      .team-grid { grid-template-columns: 1fr; }
+
+      /* Problems */
+      .problems { padding: 64px 20px; }
+      .problems-grid { grid-template-columns: 1fr; }
+      .problem-card { padding: 32px 24px; }
+
+      /* Benefits */
+      .benefits { padding: 64px 20px; }
+      .benefits-grid { grid-template-columns: 1fr; }
+      .benefit-card { flex-direction: column; gap: 12px; padding: 32px 24px; }
+
+      /* Reassurance */
+      .reassurance { padding: 48px 20px; }
+      .reassurance-inner { grid-template-columns: 1fr 1fr; }
+      .reassurance-item { padding: 24px 16px; }
+
+      /* How */
+      .how { padding: 64px 20px; }
+      .how-grid { grid-template-columns: 1fr; gap: 2px; }
+      .how-card { padding: 36px 24px; }
+
+      /* Services */
+      .services { padding: 64px 20px; }
+      .services-layout { grid-template-columns: 1fr; gap: 32px; }
+      .services-sticky { position: static; }
+      .section-title { font-size: clamp(1.8rem, 8vw, 3rem); }
+
+      .svc-item { padding: 20px 16px; }
+      .svc-item-left { gap: 12px; }
+      .svc-tags { display: none; }
+      .svc-item-name { font-size: .92rem; }
+      .svc-n { font-size: .68rem; }
+
+      /* FAQ */
+      .faq { padding: 64px 20px; }
+      .faq-inner { max-width: 100%; }
+      .faq-q-text { font-size: .92rem; }
+
+      /* CTA band */
+      .cta-band {
+        grid-template-columns: 1fr;
+        gap: 32px;
+        padding: 72px 20px;
+        text-align: center;
+      }
+
+      .cta-band .btn-dark { margin: 0 auto; }
+
+      /* CTA bottom */
+      .cta-bottom { padding: 72px 20px; }
+      .cta-bottom-btns { flex-direction: column; align-items: center; gap: 12px; }
+      .cta-bottom-btns .btn-pill { width: 100%; max-width: 320px; justify-content: center; }
+
+      /* Footer */
+      footer { padding: 48px 20px 28px; }
+      .footer-top { grid-template-columns: 1fr; gap: 36px; }
+      .footer-bottom { flex-direction: column; gap: 8px; text-align: center; }
+
+      /* Modal */
+      .modal-overlay { align-items: flex-end; padding: 0; }
+      .modal {
+        border-radius: 20px 20px 0 0;
+        max-width: 100%;
+        padding: 32px 24px;
+        max-height: 90svh;
+        overflow-y: auto;
+      }
+
+      .project-types { grid-template-columns: 1fr 1fr; }
+      .modal-title { font-size: 1.35rem; }
+    }
+
+    /* ── SMALL MOBILE (≤ 380px) ─── */
+    @media (max-width: 380px) {
+      .hero-title { font-size: 2.4rem; }
+      .btn-pill { padding: 14px 24px; }
+      .project-types { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav id="nav">
+    <a href="#" class="logo">Prezi<span>o</span></a>
+    <ul class="nav-center">
+      <li><a href="#about">À propos</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#process">Comment ça marche</a></li>
+      <li><a href="#realisations">Réalisations</a></li>
+    </ul>
+    <button onclick="openModal()" class="nav-cta">Devis gratuit</button>
+    <button class="nav-burger" id="nav-burger" aria-label="Menu" onclick="toggleDrawer()">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- MOBILE DRAWER -->
+  <div class="nav-drawer" id="nav-drawer">
+    <a href="#" onclick="drawerGo('about'); return false;">À propos</a>
+    <a href="#" onclick="drawerGo('services'); return false;">Services</a>
+    <a href="#" onclick="drawerGo('process'); return false;">Comment ça marche</a>
+    <a href="#" onclick="drawerGo('realisations'); return false;">Réalisations</a>
+    <button onclick="closeDrawer(); openModal();" class="drawer-cta">Devis gratuit</button>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-glow"></div>
+
+    <div class="hero-kicker">
+      <span class="kicker-dot"></span>
+      Agence web pour PME &amp; Entreprises · France
+    </div>
+
+    <h1 class="hero-title">
+      <span class="line">
+        <span class="line-inner">
+          Votre entreprise mérite
+        </span>
+      </span>
+      <span class="line">
+        <span class="line-inner">
+          mieux qu'un <span class="g">simple site web.</span>
+        </span>
+      </span>
+      <span class="line">
+        <span class="line-inner">
+          <span class="hero-italic">Elle mérite <span class="italic-accent">un actif</span> qui génère <span class="g underline-word">des clients.<svg class="underline-svg" viewBox="0 0 320 10" preserveAspectRatio="none" aria-hidden="true"><path class="underline-path" d="M2,6 C40,2 80,9 120,5 C160,1 200,9 240,5 C270,2 295,7 318,5"/></svg></span></span>
+        </span>
+      </span>
+    </h1>
+
+    <p class="hero-sub">
+      On accompagne les <strong>PME et entreprises</strong> qui veulent arrêter de perdre des clients à cause d'un site trop faible. On construit une présence en ligne qui travaille pour eux, 24h/24.
+    </p>
+
+    <div class="hero-btns">
+      <button onclick="openModal()" class="btn-pill">
+        Obtenir mon devis gratuit →
+      </button>
+      <a href="#process" class="btn-ghost">Voir comment ça marche</a>
+    </div>
+
+    <div class="hero-trust">
+      <span class="trust-pill highlight">✦ Devis gratuit &amp; sans engagement</span>
+      <span class="trust-pill">Réponse en 24h</span>
+      <span class="trust-pill">Site 100% à vous</span>
+    </div>
+  </section>
+
+
+  <!-- À PROPOS -->
+  <section class="about" id="about">
+    <div class="about-inner">
+      <div class="section-eyebrow rv">
+        <div class="eyebrow-rule"></div>
+        <span class="eyebrow-txt">Qui sommes-nous</span>
+        <div class="eyebrow-rule"></div>
+      </div>
+      <h2 class="section-title rv">
+        Une équipe qui ne livre pas <span class="g">des pages.</span><br>Elle livre des résultats.
+      </h2>
+      <div class="about-layout">
+        <div class="about-text rv">
+          <p>Prezio, c'est une agence web fondée par deux associés avec une conviction : <strong>un site internet doit rapporter de l'argent, pas juste exister.</strong></p>
+          <p>On accompagne les PME et entreprises françaises qui veulent une présence digitale sérieuse : stratégie, design, développement et SEO, du début jusqu'au lancement.</p>
+          <p>Zéro intermédiaire. Zéro sous-traitance. Vous parlez directement aux personnes qui construisent votre site.</p>
+          <div class="about-values">
+            <div class="about-value">Résultats mesurables avant tout</div>
+            <div class="about-value">Transparence totale sur le process</div>
+            <div class="about-value">Votre site vous appartient à 100%</div>
+            <div class="about-value">Livraison en 4 à 6 semaines en moyenne</div>
+          </div>
+        </div>
+        <div class="team-grid rv rv-d1">
+          <div class="team-card">
+            <div class="team-avatar">Z</div>
+            <div class="team-name">Ziyad Haouar</div>
+            <div class="team-role">Co-fondateur · Créatif</div>
+            <p class="team-bio">Direction artistique, UI/UX et stratégie de conversion. Chaque projet part d'une vraie réflexion sur ce qui fait convertir un visiteur en client.</p>
+          </div>
+          <div class="team-card">
+            <div class="team-avatar">M</div>
+            <div class="team-name">Mathys Gouzenes</div>
+            <div class="team-role">Co-fondateur · Tech</div>
+            <p class="team-bio">Développement, SEO technique et intégrations. Chaque site livré est rapide, sécurisé et optimisé pour Google dès le premier jour.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROBLÉMATIQUE -->
+  <section class="problems" id="problems">
+    <div class="problems-inner">
+      <div class="section-eyebrow rv">
+        <div class="eyebrow-rule"></div>
+        <span class="eyebrow-txt">Vous vous reconnaissez ?</span>
+        <div class="eyebrow-rule"></div>
+      </div>
+      <h2 class="section-title rv">
+        Les 3 problèmes qu'on<br><span class="g">règle pour vous.</span>
+      </h2>
+      <div class="problems-grid">
+        <div class="problem-card rv">
+          <svg class="problem-icon" viewBox="0 0 52 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="6" y="30" width="40" height="12" rx="2" stroke="rgba(242,239,233,0.4)" stroke-width="1.5"/>
+            <line x1="14" y1="38" x2="38" y2="38" stroke="rgba(242,239,233,0.15)" stroke-width="1.2" stroke-dasharray="3 2" stroke-linecap="round"/>
+            <path d="M16 8h20a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H16a2 2 0 0 1-2-2V10a2 2 0 0 1 2-2z" stroke="rgba(242,239,233,0.4)" stroke-width="1.5"/>
+            <path d="M14 10l12 9 12-9" stroke="rgba(242,239,233,0.25)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <line x1="18" y1="12" x2="34" y2="22" stroke="rgba(201,168,76,0.65)" stroke-width="1.8" stroke-linecap="round"/>
+            <line x1="34" y1="12" x2="18" y2="22" stroke="rgba(201,168,76,0.65)" stroke-width="1.8" stroke-linecap="round"/>
+            <line x1="26" y1="24" x2="26" y2="30" stroke="rgba(242,239,233,0.2)" stroke-width="1.5" stroke-dasharray="2 2"/>
+          </svg>
+          <h3 class="problem-title">"Mon site ne génère aucun contact"</h3>
+          <p class="problem-desc">Vous avez un site, mais les prospects ne remplissent pas le formulaire. Pas de call-to-action clair, pas de stratégie de conversion, aucun suivi. Le site tourne dans le vide.</p>
+          <span class="problem-tag">Conversion</span>
+        </div>
+        <div class="problem-card rv rv-d1">
+          <svg class="problem-icon" viewBox="0 0 52 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="4" y="4" width="44" height="30" rx="3" stroke="rgba(242,239,233,0.4)" stroke-width="1.5"/>
+            <rect x="8" y="8" width="36" height="22" rx="1.5" stroke="rgba(242,239,233,0.2)" stroke-width="1"/>
+            <path d="M20 34v6m12-6v6" stroke="rgba(242,239,233,0.3)" stroke-width="1.5" stroke-linecap="round"/>
+            <line x1="12" y1="44" x2="40" y2="44" stroke="rgba(242,239,233,0.3)" stroke-width="1.5" stroke-linecap="round"/>
+            <line x1="12" y1="18" x2="22" y2="18" stroke="rgba(242,239,233,0.2)" stroke-width="1.2" stroke-linecap="round"/>
+            <line x1="12" y1="22" x2="30" y2="22" stroke="rgba(242,239,233,0.15)" stroke-width="1.2" stroke-linecap="round"/>
+            <line x1="12" y1="26" x2="26" y2="26" stroke="rgba(242,239,233,0.1)" stroke-width="1.2" stroke-linecap="round"/>
+            <path d="M28 8 L32 16 L26 22 L30 30" stroke="rgba(201,168,76,0.6)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <h3 class="problem-title">"Mon site est vieux et ne donne pas une bonne image"</h3>
+          <p class="problem-desc">Design daté, non responsive, lent sur mobile. Vos concurrents ont un site moderne. Vos prospects les choisissent sur la seule foi de l'apparence.</p>
+          <span class="problem-tag">Image de marque</span>
+        </div>
+        <div class="problem-card rv rv-d2">
+          <svg class="problem-icon" viewBox="0 0 52 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="22" cy="20" r="14" stroke="rgba(242,239,233,0.4)" stroke-width="1.5"/>
+            <line x1="32" y1="30" x2="46" y2="44" stroke="rgba(242,239,233,0.4)" stroke-width="2" stroke-linecap="round"/>
+            <line x1="12" y1="15" x2="29" y2="15" stroke="rgba(242,239,233,0.3)" stroke-width="1.2" stroke-linecap="round"/>
+            <line x1="12" y1="20" x2="27" y2="20" stroke="rgba(242,239,233,0.2)" stroke-width="1.2" stroke-linecap="round"/>
+            <line x1="12" y1="25" x2="22" y2="25" stroke="rgba(242,239,233,0.1)" stroke-width="1.2" stroke-linecap="round"/>
+            <circle cx="34" cy="10" r="7" fill="#0B0B0B" stroke="rgba(201,168,76,0.5)" stroke-width="1.3"/>
+            <path d="M31 8c0-1.7 1.3-3 3-3s3 1.3 3 3c0 1.3-.8 2-1.8 2.6-.5.3-.7.7-.7 1.2" stroke="rgba(201,168,76,0.75)" stroke-width="1.4" stroke-linecap="round"/>
+            <circle cx="34" cy="15" r="0.9" fill="rgba(201,168,76,0.75)"/>
+          </svg>
+          <h3 class="problem-title">"Je suis inexistant sur Google"</h3>
+          <p class="problem-desc">Page 3, page 4… vos clients potentiels ne vous trouvent pas. Pendant ce temps, vos concurrents captent tout le trafic local et les appels entrants.</p>
+          <span class="problem-tag">SEO & Visibilité</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BÉNÉFICES -->
+  <section class="benefits" id="benefits">
+    <div class="benefits-inner">
+      <div class="benefits-intro rv">
+        <div class="section-eyebrow" style="justify-content:center;margin-bottom:16px;">
+          <div class="eyebrow-rule"></div>
+          <span class="eyebrow-txt">Pourquoi ça marche</span>
+          <div class="eyebrow-rule"></div>
+        </div>
+        <h2 class="section-title" style="margin-bottom:0;">La réalité du marché<br><span class="g">en France.</span></h2>
+        <p>Pas des promesses. Des chiffres issus d'études françaises qui montrent pourquoi un bon site change tout.</p>
+      </div>
+      <div class="benefits-grid">
+        <div class="benefit-card rv">
+          <div class="benefit-stat"><div class="benefit-num">9/10</div></div>
+          <div class="benefit-body">
+            <h3 class="benefit-title">Français cherchent en ligne avant de contacter une entreprise</h3>
+            <p class="benefit-desc">Avant d'appeler, vos prospects vous ont déjà googléé. Si votre site ne les convainc pas en 5 secondes, ils appellent le suivant.</p>
+            <span class="benefit-source">Source : <a href="https://www.google.fr/intl/fr/about/products" target="_blank" rel="noopener">Google / Ipsos France</a></span>
+          </div>
+        </div>
+        <div class="benefit-card rv rv-d1">
+          <div class="benefit-stat"><div class="benefit-num">50%</div></div>
+          <div class="benefit-body">
+            <h3 class="benefit-title">des TPE/PME françaises ont un site obsolète ou inexistant</h3>
+            <p class="benefit-desc">La moitié de vos concurrents ne font pas le travail. Ceux qui ont un site sérieux captent la clientèle des autres sans le savoir.</p>
+            <span class="benefit-source">Source : <a href="https://www.bpifrance.fr" target="_blank" rel="noopener">BPI France, baromètre numérique 2023</a></span>
+          </div>
+        </div>
+        <div class="benefit-card rv rv-d2">
+          <div class="benefit-stat"><div class="benefit-num">76%</div></div>
+          <div class="benefit-body">
+            <h3 class="benefit-title">des recherches locales aboutissent à un contact dans la journée</h3>
+            <p class="benefit-desc">Quand quelqu'un cherche votre activité sur Google près de chez lui, il passe à l'action le jour même. Être visible localement, c'est du chiffre d'affaires direct.</p>
+            <span class="benefit-source">Source : <a href="https://www.thinkwithgoogle.com" target="_blank" rel="noopener">Think With Google France</a></span>
+          </div>
+        </div>
+        <div class="benefit-card rv rv-d3">
+          <div class="benefit-stat"><div class="benefit-num">3 s</div></div>
+          <div class="benefit-body">
+            <h3 class="benefit-title">C'est le temps avant que 53% des visiteurs quittent votre site</h3>
+            <p class="benefit-desc">Un site lent fait fuir plus de la moitié de vos visiteurs avant même qu'ils voient votre offre. La performance, ce n'est pas un détail technique, c'est du chiffre d'affaires.</p>
+            <span class="benefit-source">Source : <a href="https://www.thinkwithgoogle.com" target="_blank" rel="noopener">Think With Google / Deloitte France</a></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RÉASSURANCE : on s'occupe de tout -->
+  <section class="reassurance">
+    <div class="reassurance-inner">
+      <div class="reassurance-item rv">
+        <svg class="reassurance-icon" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="7" y="5" width="22" height="26" rx="2" stroke="rgba(242,239,233,0.4)" stroke-width="1.4"/>
+          <polyline points="10,14 12.5,16.5 17,11" stroke="rgba(201,168,76,0.75)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <line x1="20" y1="14" x2="27" y2="14" stroke="rgba(242,239,233,0.25)" stroke-width="1.2" stroke-linecap="round"/>
+          <polyline points="10,21 12.5,23.5 17,18" stroke="rgba(201,168,76,0.55)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <line x1="20" y1="21" x2="27" y2="21" stroke="rgba(242,239,233,0.2)" stroke-width="1.2" stroke-linecap="round"/>
+          <polyline points="10,28 12.5,30.5 17,25" stroke="rgba(201,168,76,0.35)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <line x1="20" y1="28" x2="25" y2="28" stroke="rgba(242,239,233,0.15)" stroke-width="1.2" stroke-linecap="round"/>
+        </svg>
+        <div class="reassurance-title">On s'occupe de tout</div>
+        <p class="reassurance-desc">Design, développement, SEO, mise en ligne. Vous n'avez qu'à valider et donner votre avis.</p>
+      </div>
+      <div class="reassurance-item rv rv-d1">
+        <svg class="reassurance-icon" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="5" y="7" width="26" height="22" rx="2" stroke="rgba(242,239,233,0.4)" stroke-width="1.4"/>
+          <line x1="5" y1="13" x2="31" y2="13" stroke="rgba(242,239,233,0.2)" stroke-width="1.2"/>
+          <line x1="12" y1="4" x2="12" y2="10" stroke="rgba(242,239,233,0.35)" stroke-width="1.4" stroke-linecap="round"/>
+          <line x1="24" y1="4" x2="24" y2="10" stroke="rgba(242,239,233,0.35)" stroke-width="1.4" stroke-linecap="round"/>
+          <circle cx="11" cy="19" r="1.2" fill="rgba(242,239,233,0.2)"/>
+          <circle cx="18" cy="19" r="1.2" fill="rgba(242,239,233,0.2)"/>
+          <circle cx="25" cy="19" r="1.5" fill="rgba(201,168,76,0.65)"/>
+          <circle cx="11" cy="25" r="1.2" fill="rgba(242,239,233,0.15)"/>
+          <circle cx="18" cy="25" r="1.2" fill="rgba(242,239,233,0.15)"/>
+        </svg>
+        <div class="reassurance-title">4 à 6 semaines en moyenne</div>
+        <p class="reassurance-desc">Du premier appel à la mise en ligne. Délai tenu, planning respecté, zéro mauvaise surprise.</p>
+      </div>
+      <div class="reassurance-item rv rv-d2">
+        <svg class="reassurance-icon" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="8" y="18" width="20" height="14" rx="2" stroke="rgba(242,239,233,0.4)" stroke-width="1.4"/>
+          <path d="M12 18v-6a6 6 0 0 1 12 0" stroke="rgba(242,239,233,0.35)" stroke-width="1.4" stroke-linecap="round"/>
+          <circle cx="18" cy="24" r="2.5" stroke="rgba(201,168,76,0.6)" stroke-width="1.3"/>
+          <line x1="18" y1="26.5" x2="18" y2="29" stroke="rgba(201,168,76,0.45)" stroke-width="1.3" stroke-linecap="round"/>
+        </svg>
+        <div class="reassurance-title">Sans engagement</div>
+        <p class="reassurance-desc">Pas d'abonnement caché, pas de contrat long terme. Vous démarrez quand vous voulez, vous arrêtez quand vous voulez.</p>
+      </div>
+      <div class="reassurance-item rv rv-d3">
+        <svg class="reassurance-icon" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="12" cy="19" r="7" stroke="rgba(242,239,233,0.4)" stroke-width="1.4"/>
+          <circle cx="12" cy="19" r="3" stroke="rgba(201,168,76,0.6)" stroke-width="1.3"/>
+          <line x1="18" y1="19" x2="31" y2="19" stroke="rgba(242,239,233,0.4)" stroke-width="1.4" stroke-linecap="round"/>
+          <line x1="26" y1="19" x2="26" y2="23" stroke="rgba(242,239,233,0.35)" stroke-width="1.4" stroke-linecap="round"/>
+          <line x1="30" y1="19" x2="30" y2="22" stroke="rgba(242,239,233,0.3)" stroke-width="1.4" stroke-linecap="round"/>
+        </svg>
+        <div class="reassurance-title">Votre site vous appartient à 100%</div>
+        <p class="reassurance-desc">Tous les accès, le code source, le nom de domaine. Tout vous est remis à la livraison. Vous êtes propriétaire.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="how" id="process">
+    <div class="section-eyebrow rv">
+      <div class="eyebrow-rule"></div>
+      <span class="eyebrow-txt">Comment ça marche</span>
+      <div class="eyebrow-rule"></div>
+    </div>
+    <h2 class="section-title rv">
+      On construit votre actif.<br><span class="g">Vous récoltez les clients.</span>
+    </h2>
+    <div class="how-grid">
+      <div class="how-card rv">
+        <div class="how-num">01</div>
+        <h3 class="how-card-title">Diagnostic</h3>
+        <p class="how-card-desc">On analyse vos objectifs business, votre marché et vos concurrents. Résultat : une stratégie digitale claire avant d'écrire une seule ligne de code.</p>
+        <div class="how-bar"></div>
+      </div>
+      <div class="how-card rv rv-d1">
+        <div class="how-num">02</div>
+        <h3 class="how-card-title">Construction</h3>
+        <p class="how-card-desc">Design sur-mesure, développement performant, copywriting orienté conversion. Chaque détail est pensé pour transformer vos visiteurs en clients.</p>
+        <div class="how-bar"></div>
+      </div>
+      <div class="how-card rv rv-d2">
+        <div class="how-num">03</div>
+        <h3 class="how-card-title">Activation</h3>
+        <p class="how-card-desc">Mise en ligne, SEO technique, suivi des performances. Votre actif est opérationnel et optimisé pour générer des résultats dès le premier jour.</p>
+        <div class="how-bar"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="services" id="services">
+    <div class="services-inner">
+      <div class="section-eyebrow rv">
+        <div class="eyebrow-rule"></div>
+        <span class="eyebrow-txt">Nos services</span>
+        <div class="eyebrow-rule"></div>
+      </div>
+      <h2 class="section-title rv">
+        Tout ce qu'il faut pour faire de votre site<br><span class="g">un actif qui rapporte.</span>
+      </h2>
+      <div class="services-layout">
+        <div class="services-sticky rv">
+          <p class="services-tagline">
+            Chaque service qu'on délivre a un seul objectif : transformer votre présence en ligne en un générateur de clients qui tourne 24h/24.
+          </p>
+          <button onclick="openModal()" class="services-cta">Démarrer un projet →</button>
+        </div>
+        <div class="svc-list rv rv-d1">
+          <div class="svc-item">
+            <div class="svc-item-left">
+              <span class="svc-n">01</span>
+              <span class="svc-item-name">Design & Identité Visuelle</span>
+            </div>
+            <div class="svc-tags">
+              <span class="svc-tag">UI/UX</span>
+              <span class="svc-tag">Branding</span>
+              <span class="svc-tag">Figma</span>
+            </div>
+          </div>
+          <div class="svc-item">
+            <div class="svc-item-left">
+              <span class="svc-n">02</span>
+              <span class="svc-item-name">Développement Web</span>
+            </div>
+            <div class="svc-tags">
+              <span class="svc-tag">React</span>
+              <span class="svc-tag">Next.js</span>
+              <span class="svc-tag">Webflow</span>
+            </div>
+          </div>
+          <div class="svc-item">
+            <div class="svc-item-left">
+              <span class="svc-n">03</span>
+              <span class="svc-item-name">E-commerce & Boutiques</span>
+            </div>
+            <div class="svc-tags">
+              <span class="svc-tag">Shopify</span>
+              <span class="svc-tag">WooCommerce</span>
+            </div>
+          </div>
+          <div class="svc-item">
+            <div class="svc-item-left">
+              <span class="svc-n">04</span>
+              <span class="svc-item-name">SEO & Google Ads</span>
+            </div>
+            <div class="svc-tags">
+              <span class="svc-tag">Référencement</span>
+              <span class="svc-tag">Google Ads</span>
+              <span class="svc-tag">Analytics</span>
+            </div>
+          </div>
+          <div class="svc-item">
+            <div class="svc-item-left">
+              <span class="svc-n">05</span>
+              <span class="svc-item-name">Maintenance & Évolutions</span>
+            </div>
+            <div class="svc-tags">
+              <span class="svc-tag">Support</span>
+              <span class="svc-tag">Updates</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- RÉALISATIONS -->
+  <section class="proof-section" id="realisations">
+    <div class="proof-inner">
+      <div class="section-eyebrow rv">
+        <div class="eyebrow-rule"></div>
+        <span class="eyebrow-txt">Réalisations</span>
+        <div class="eyebrow-rule"></div>
+      </div>
+      <h2 class="section-title rv">
+        Des sites qui<br><span class="g">travaillent vraiment.</span>
+      </h2>
+      <div class="mockups-grid rv rv-d1">
+        <div class="mockup-slot">
+          <div class="mockup-placeholder">
+            <span class="mockup-placeholder-icon">🖥</span>
+            <span class="mockup-placeholder-label">Maquette à venir</span>
+          </div>
+        </div>
+        <div class="mockup-slot">
+          <div class="mockup-placeholder">
+            <span class="mockup-placeholder-icon">🖥</span>
+            <span class="mockup-placeholder-label">Maquette à venir</span>
+          </div>
+        </div>
+        <div class="mockup-slot">
+          <div class="mockup-placeholder">
+            <span class="mockup-placeholder-icon">🖥</span>
+            <span class="mockup-placeholder-label">Maquette à venir</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq" id="faq">
+    <div class="faq-inner">
+      <div class="section-eyebrow rv">
+        <div class="eyebrow-rule"></div>
+        <span class="eyebrow-txt">FAQ</span>
+        <div class="eyebrow-rule"></div>
+      </div>
+      <h2 class="section-title rv">
+        Questions <span class="g">fréquentes.</span>
+      </h2>
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-q">
+            <span class="faq-q-text">Quelle est la différence entre un site vitrine et un actif digital ?</span>
+            <span class="faq-icon">
+              <svg viewBox="0 0 12 12"><line x1="6" y1="1" x2="6" y2="11"/><line x1="1" y1="6" x2="11" y2="6"/></svg>
+            </span>
+          </button>
+          <div class="faq-a">
+            <p class="faq-a-inner">Un site vitrine vous coûte de l'argent. Un actif digital vous en rapporte. La différence, c'est la stratégie : architecture de conversion, copywriting orienté résultats, SEO technique et performance. On ne livre pas des pages, on livre un système qui génère des clients.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">
+            <span class="faq-q-text">Combien coûte un actif digital avec Prezio ?</span>
+            <span class="faq-icon">
+              <svg viewBox="0 0 12 12"><line x1="6" y1="1" x2="6" y2="11"/><line x1="1" y1="6" x2="11" y2="6"/></svg>
+            </span>
+          </button>
+          <div class="faq-a">
+            <p class="faq-a-inner">Nos projets démarrent à partir de 1 500€ pour un site vitrine orienté conversion. Le prix varie selon le scope et les fonctionnalités. Chaque devis est gratuit, précis et sans engagement.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">
+            <span class="faq-q-text">Quel est le délai pour avoir mon site en ligne ?</span>
+            <span class="faq-icon">
+              <svg viewBox="0 0 12 12"><line x1="6" y1="1" x2="6" y2="11"/><line x1="1" y1="6" x2="11" y2="6"/></svg>
+            </span>
+          </button>
+          <div class="faq-a">
+            <p class="faq-a-inner">En moyenne 3 à 6 semaines pour un site complet. L'e-commerce ou les projets complexes peuvent aller jusqu'à 8 semaines. On préfère prendre le temps de bien faire plutôt que de livrer vite et mal.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">
+            <span class="faq-q-text">Je n'ai pas de brief. Par où on commence ?</span>
+            <span class="faq-icon">
+              <svg viewBox="0 0 12 12"><line x1="6" y1="1" x2="6" y2="11"/><line x1="1" y1="6" x2="11" y2="6"/></svg>
+            </span>
+          </button>
+          <div class="faq-a">
+            <p class="faq-a-inner">Par une conversation. On vous pose les bonnes questions sur votre activité, vos clients cibles et vos objectifs. On se charge de transformer ça en stratégie et en direction créative. Vous n'avez pas besoin d'arriver avec un dossier.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">
+            <span class="faq-q-text">Est-ce que vous assurez le suivi après la mise en ligne ?</span>
+            <span class="faq-icon">
+              <svg viewBox="0 0 12 12"><line x1="6" y1="1" x2="6" y2="11"/><line x1="1" y1="6" x2="11" y2="6"/></svg>
+            </span>
+          </button>
+          <div class="faq-a">
+            <p class="faq-a-inner">Oui. Un actif se maintient et s'optimise. On propose des contrats de maintenance mensuelle avec suivi des performances, mises à jour et évolutions. L'objectif : que votre site génère de plus en plus de clients avec le temps.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BOTTOM -->
+  <section class="cta-bottom" id="contact">
+    <h2 class="cta-bottom-title rv">
+      Votre site peut générer<br><span class="g">des clients dès demain.</span>
+    </h2>
+    <p class="cta-bottom-sub rv rv-d1">
+      Dites-nous ce que vous voulez accomplir. On revient sous 24h avec une approche concrète pour transformer votre présence en ligne en actif.
+    </p>
+    <div class="cta-bottom-btns rv rv-d2">
+      <button onclick="openModal()" class="btn-pill">Démarrer maintenant →</button>
+      <a href="#process" class="btn-ghost">Voir comment ça marche</a>
+    </div>
+    <p class="hero-trust" style="margin-top:20px;opacity:0;animation:rise .6s 1.2s ease-out forwards">
+      Devis gratuit <span>·</span> Réponse en 24h <span>·</span> Sans engagement
+    </p>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-top">
+      <div>
+        <div class="footer-logo">Prezi<span>o</span></div>
+        <p class="footer-desc">On ne fait pas des sites. On construit des actifs digitaux qui génèrent des clients.</p>
+      </div>
+      <div>
+        <div class="footer-col-title">Navigation</div>
+        <ul class="footer-links">
+          <li><a href="#process">Comment ça marche</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Services</div>
+        <ul class="footer-links">
+          <li><a href="#">Design Web</a></li>
+          <li><a href="#">Développement</a></li>
+          <li><a href="#">E-commerce</a></li>
+          <li><a href="#">SEO</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Contact</div>
+        <ul class="footer-links">
+          <li><a href="mailto:hello@prezio.fr">hello@prezio.fr</a></li>
+          <li><a href="#">LinkedIn</a></li>
+          <li><a href="#">Instagram</a></li>
+          <li><a href="#">Behance</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="footer-copy">&copy; 2026 <em>Prezio</em>. Tous droits réservés.</span>
+      <div style="display:flex;gap:20px;align-items:center;flex-wrap:wrap;">
+        <a href="#mentions" class="footer-copy" style="text-decoration:none;transition:color .2s;" onmouseover="this.style.color='#C9A84C'" onmouseout="this.style.color=''">Mentions légales</a>
+        <a href="#rgpd" class="footer-copy" style="text-decoration:none;transition:color .2s;" onmouseover="this.style.color='#C9A84C'" onmouseout="this.style.color=''">Politique de confidentialité</a>
+        <a href="#rgpd" class="footer-copy" style="text-decoration:none;transition:color .2s;" onmouseover="this.style.color='#C9A84C'" onmouseout="this.style.color=''">Gestion des cookies</a>
+        <span class="footer-copy">Fait avec ◆ en France</span>
+      </div>
+    </div>
+
+    <!-- MENTIONS LÉGALES (ancre) -->
+    <div id="mentions" style="display:none"></div>
+    <div id="rgpd" style="display:none"></div>
+  </footer>
+
+  <!-- MODAL -->
+  <div class="modal-overlay" id="modal-overlay">
+    <div class="modal" role="dialog" aria-modal="true">
+      <button class="modal-close" onclick="closeModal()" aria-label="Fermer">✕</button>
+
+      <!-- Progress -->
+      <div class="modal-progress">
+        <div class="modal-progress-dot active" id="dot-1"></div>
+        <div class="modal-progress-dot" id="dot-2"></div>
+      </div>
+
+      <!-- STEP 1: Coordonnées -->
+      <div class="modal-step visible" id="step-1">
+        <div class="modal-eyebrow">Étape 1 / 2</div>
+        <h2 class="modal-title">Parlez-nous de vous</h2>
+        <p class="modal-sub">On vous rappelle sous 24h. <strong style="color:var(--gold);font-weight:500;">Devis 100% gratuit, sans engagement.</strong></p>
+
+        <div class="form-group">
+          <label class="form-label" for="f-name">Votre prénom</label>
+          <input class="form-input" id="f-name" type="text" placeholder="Ex : Thomas" autocomplete="given-name">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="f-phone">Numéro de téléphone</label>
+          <input class="form-input" id="f-phone" type="tel" placeholder="Ex : 06 12 34 56 78" autocomplete="tel">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="f-url">Votre site actuel <span style="color:var(--text-dim);text-transform:none;letter-spacing:0;">(optionnel, pour votre audit offert)</span></label>
+          <input class="form-input" id="f-url" type="url" placeholder="https://www.monsite.fr">
+        </div>
+
+        <button class="modal-btn" onclick="goStep2()">Continuer →</button>
+      </div>
+
+      <!-- STEP 2: Questionnaire -->
+      <div class="modal-step" id="step-2">
+        <div class="modal-eyebrow">Étape 2 / 2</div>
+        <h2 class="modal-title">Votre projet</h2>
+        <p class="modal-sub">Quelques infos pour qu'on arrive préparé.</p>
+
+        <div class="form-group">
+          <label class="form-label" for="f-company">Nom de votre entreprise</label>
+          <input class="form-input" id="f-company" type="text" placeholder="Ex : Dupont SAS">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="f-size">Nombre de salariés</label>
+          <select class="form-select" id="f-size">
+            <option value="" disabled selected>Sélectionner</option>
+            <option value="solo">Indépendant / Solo</option>
+            <option value="2-10">2 – 10 salariés</option>
+            <option value="11-50">11 – 50 salariés</option>
+            <option value="50+">Plus de 50 salariés</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Type de projet souhaité</label>
+          <div class="project-types">
+            <label class="project-type-label">
+              <input type="radio" name="project-type" value="one-page">
+              <div class="project-type-card">
+                <span class="project-type-card-icon">📄</span> One-page
+              </div>
+            </label>
+            <label class="project-type-label">
+              <input type="radio" name="project-type" value="vitrine">
+              <div class="project-type-card">
+                <span class="project-type-card-icon">🏠</span> Site vitrine
+              </div>
+            </label>
+            <label class="project-type-label">
+              <input type="radio" name="project-type" value="fonctions">
+              <div class="project-type-card">
+                <span class="project-type-card-icon">⚙️</span> Avec fonctionnalités
+              </div>
+            </label>
+            <label class="project-type-label">
+              <input type="radio" name="project-type" value="ecommerce">
+              <div class="project-type-card">
+                <span class="project-type-card-icon">🛒</span> E-commerce
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <button class="modal-btn" onclick="submitForm()">Envoyer ma demande ✓</button>
+      </div>
+
+      <!-- STEP 3: Confirmation -->
+      <div class="modal-step" id="step-3">
+        <div class="modal-confirm">
+          <div class="modal-confirm-icon">✓</div>
+          <h2 class="modal-confirm-title">Demande envoyée !</h2>
+          <p class="modal-confirm-sub">
+            On a bien reçu votre demande.<br>
+            On vous rappelle très vite pour démarrer ensemble.
+          </p>
+          <button class="modal-btn" style="margin-top:28px" onclick="closeModal()">Fermer</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    /* NAV */
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => nav.classList.toggle('stuck', scrollY > 50), { passive: true });
+
+    /* SCROLL REVEAL */
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.rv').forEach(el => io.observe(el));
+
+    /* COUNTERS */
+    const cio = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (!e.isIntersecting) return;
+        const el = e.target, target = +el.dataset.to, dur = 1600, start = performance.now();
+        const sfx = target > 3 ? '+' : '';
+        (function tick(now) {
+          const p = Math.min((now - start) / dur, 1);
+          el.textContent = Math.round((1 - Math.pow(1 - p, 4)) * target) + sfx;
+          if (p < 1) requestAnimationFrame(tick);
+        })(start);
+        cio.unobserve(el);
+      });
+    }, { threshold: 0.5 });
+    document.querySelectorAll('.stat-n').forEach(el => cio.observe(el));
+
+    /* MAGNETIC BUTTONS */
+    document.querySelectorAll('.btn-pill').forEach(btn => {
+      btn.addEventListener('mousemove', e => {
+        const r = btn.getBoundingClientRect();
+        btn.style.transform = `translateY(-2px) translate(${(e.clientX - r.left - r.width/2) * .1}px, ${(e.clientY - r.top - r.height/2) * .15}px)`;
+      });
+      btn.addEventListener('mouseleave', () => btn.style.transform = '');
+    });
+
+    /* FAQ ACCORDION */
+    document.querySelectorAll('.faq-q').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const item = btn.closest('.faq-item');
+        const ans  = item.querySelector('.faq-a');
+        const isOpen = item.classList.contains('open');
+
+        document.querySelectorAll('.faq-item.open').forEach(i => {
+          i.classList.remove('open');
+          i.querySelector('.faq-a').style.maxHeight = '0';
+        });
+
+        if (!isOpen) {
+          item.classList.add('open');
+          ans.style.maxHeight = ans.scrollHeight + 'px';
+        }
+      });
+    });
+
+    /* HERO GLOW PARALLAX */
+    document.addEventListener('mousemove', e => {
+      const glow = document.querySelector('.hero-glow');
+      if (!glow) return;
+      const x = (e.clientX / innerWidth  - .5) * 30;
+      const y = (e.clientY / innerHeight - .5) * 30;
+      glow.style.transform = `translate(calc(-50% + ${x}px), calc(-50% + ${y}px))`;
+    });
+
+    /* HAMBURGER */
+    function toggleDrawer() {
+      const burger = document.getElementById('nav-burger');
+      const drawer = document.getElementById('nav-drawer');
+      const open = drawer.classList.toggle('open');
+      burger.classList.toggle('open', open);
+      document.body.style.overflow = open ? 'hidden' : '';
+    }
+
+    function closeDrawer() {
+      document.getElementById('nav-burger').classList.remove('open');
+      document.getElementById('nav-drawer').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    function drawerGo(id) {
+      closeDrawer();
+      setTimeout(() => {
+        const el = document.getElementById(id);
+        if (el) el.scrollIntoView({ behavior: 'smooth' });
+      }, 120);
+    }
+
+    /* MODAL */
+    function openModal() {
+      document.getElementById('modal-overlay').classList.add('open');
+      document.body.style.overflow = 'hidden';
+      showStep(1);
+    }
+
+    function closeModal() {
+      document.getElementById('modal-overlay').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    function showStep(n) {
+      document.querySelectorAll('.modal-step').forEach(s => s.classList.remove('visible'));
+      document.getElementById('step-' + n).classList.add('visible');
+      document.querySelectorAll('.modal-progress-dot').forEach((d, i) => {
+        d.classList.toggle('active', i < n);
+      });
+    }
+
+    function goStep2() {
+      const name  = document.getElementById('f-name').value.trim();
+      const phone = document.getElementById('f-phone').value.trim();
+      if (!name)  { document.getElementById('f-name').focus();  return; }
+      if (!phone) { document.getElementById('f-phone').focus(); return; }
+      showStep(2);
+    }
+
+    function submitForm() {
+      showStep(3);
+    }
+
+    // Close on overlay click
+    document.getElementById('modal-overlay').addEventListener('click', function(e) {
+      if (e.target === this) closeModal();
+    });
+
+    // Close on Escape
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeModal();
+    });
+
+  </script>
+</body>
+</html>
